@@ -5,11 +5,11 @@
  */
 export type Billing = 'monthly' | 'one-time'
 
-export const FREE_BASELINE = { users: 3, dashboards: 5, workflows: 3, profiles: 1 } as const
+export const FREE_BASELINE = { users: 1, dashboards: 5, workflows: 3, profiles: 1 } as const
 
 export interface AddOn { id: string; name: string; kind: 'Limit' | 'Feature'; baseline: string; adds: string; price: number; billing: Billing; text: string }
 export const ADD_ONS: AddOn[] = [
-  { id: 'users', name: 'Extra users', kind: 'Limit', baseline: '3', adds: '+1', price: 1, billing: 'monthly', text: 'Additional accounts that can sign in.' },
+  { id: 'users', name: 'Extra users', kind: 'Limit', baseline: '1', adds: '+1', price: 1, billing: 'monthly', text: 'Additional accounts that can sign in.' },
   { id: 'dashboards', name: 'Extra dashboards', kind: 'Limit', baseline: '5', adds: '+1', price: 1, billing: 'one-time', text: 'Additional business dashboards.' },
   { id: 'workflows', name: 'Extra workflows', kind: 'Limit', baseline: '3', adds: '+1', price: 1, billing: 'one-time', text: 'Additional automations.' },
   { id: 'lines', name: 'Customer channel lines', kind: 'Limit', baseline: '0', adds: '+1', price: 1, billing: 'one-time', text: 'Additional WhatsApp or Instagram lines for customer communication.' },

@@ -10,7 +10,7 @@ import { Billing, FreeBadge, Mark, Plate, Section, SectionHead, Tilt, usd } from
 
 /* ───────── A · Free base plan ───────── */
 export function FreePlan() {
-  const tiles = [['Users', FREE_BASELINE.users], ['Dashboards', FREE_BASELINE.dashboards], ['Workflows', FREE_BASELINE.workflows], ['Free Connectors', FREE_CONNECTORS.length]] as const
+  const tiles = [[FREE_BASELINE.users === 1 ? 'User' : 'Users', FREE_BASELINE.users], ['Dashboards', FREE_BASELINE.dashboards], ['Workflows', FREE_BASELINE.workflows], ['Free Connectors', FREE_CONNECTORS.length]] as const
   return (
     <Section id="free" className="fit">
       <SectionHead eyebrow="Free base plan" title={<span id="free-h">Start Free. Grow When You Need.</span>} text="Every RaapNexus installation starts with useful business intelligence capabilities at no cost. Add more users, dashboards, workflows and integrations only when your business needs them." />
@@ -278,7 +278,7 @@ export function Scenarios({ onLoad }: { onLoad: (p: Preset) => void }) {
 
 /* ───────── FAQ ───────── */
 const FAQ: [string, string][] = [
-  ['Is RaapNexus free to start?', 'Yes. Every installation starts with a free baseline: 3 users, 5 dashboards, 3 workflows and 1 software profile, at $0. It is a free base allowance, not a time-limited trial.'],
+  ['Is RaapNexus free to start?', 'Yes. Every installation starts with a free baseline: 1 user, 5 dashboards, 3 workflows and 1 software profile, at $0. It is a free base allowance, not a time-limited trial.'],
   ['Do I need a credit card to use the free version?', 'No. The free baseline requires no credit card or payment.'],
   ['Which connectors are always free?', 'Four connector types are free: Remote MCP Server (connect using an MCP server URL), Local MCP Server (connect using a local command), SQLite Database (read-only access to local SQLite files) and Folder of Files (Excel, Word, PDF, CSV, text, JSON and Markdown files).'],
   ['What is a software profile?', 'A software profile is the software-specific knowledge for one of your business systems, such as an ERP or accounting system. It lets RaapNexus provide AI-powered business intelligence for that system. Each connected profile is billed monthly at its tier price and needs an available profile slot.'],

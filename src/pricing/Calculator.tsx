@@ -78,8 +78,8 @@ export default function Calculator({ sel, setSel }: { sel: Selection; setSel: (s
           <div className="glass overflow-hidden rounded-[1.75rem]" aria-live="polite" aria-label="Estimate">
             <div className="border-b border-white/10 bg-emerald-400/[.06] p-5">
               <div className="flex items-center justify-between gap-2"><p className="font-display text-sm font-extrabold text-white">1 · Free baseline</p><span className="num font-display text-lg font-extrabold text-emerald-300">$0</span></div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">Included, not charged: {FREE_BASELINE.users} users · {FREE_BASELINE.dashboards} dashboards · {FREE_BASELINE.workflows} workflows · {FREE_BASELINE.profiles} software profile.</p>
-              <p className="mt-2 text-xs text-slate-400">With your selection: <strong className="text-slate-200">{r.totals.users} users, {r.totals.dashboards} dashboards, {r.totals.workflows} workflows, {r.totals.lines} channel lines, {r.totals.profileSlots} profile slot{r.totals.profileSlots === 1 ? '' : 's'}</strong></p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">Included, not charged: {FREE_BASELINE.users} user{FREE_BASELINE.users === 1 ? '' : 's'} · {FREE_BASELINE.dashboards} dashboards · {FREE_BASELINE.workflows} workflows · {FREE_BASELINE.profiles} software profile.</p>
+              <p className="mt-2 text-xs text-slate-400">With your selection: <strong className="text-slate-200">{r.totals.users} user{r.totals.users === 1 ? '' : 's'}, {r.totals.dashboards} dashboards, {r.totals.workflows} workflows, {r.totals.lines} channel lines, {r.totals.profileSlots} profile slot{r.totals.profileSlots === 1 ? '' : 's'}</strong></p>
             </div>
             <Group title="2 · Monthly recurring" tag={<Billing type="monthly" />} lines={r.monthly} total={r.monthlyTotal} unit="/ month" empty="No monthly charges selected." />
             <Group title="3 · One-time charges" tag={<Billing type="one-time" />} lines={r.oneTime} total={r.oneTimeTotal} unit="one-time" empty="No one-time charges selected." />
