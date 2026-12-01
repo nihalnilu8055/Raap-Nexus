@@ -6,6 +6,7 @@ import { useSceneGate } from '../lib/gate'
 import { Boundary, isMobile } from '../lib/webgl'
 import { HUB_ITEMS, STAGES, type Api, type HubId } from './Hero3D'
 import { Reveal } from '../components/ui/Reveal'
+import Tm from '../components/Tm'
 
 const Hero3D = lazy(() => import('./Hero3D'))
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -50,7 +51,7 @@ export default function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-[1.02fr_1fr] lg:gap-6">
         <div className="min-w-0">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-sky-300/25 bg-sky-400/10 px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-[0.18em] text-sky-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />RaapNexus Pricing</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-sky-300/25 bg-sky-400/10 px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-[0.18em] text-sky-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />RaapNexus<Tm className="!ms-0" /> Pricing</p>
             <h1 id="pricing-h1" className="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.08] tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[3.35rem]">
               <span className="glow-text">Powerful Business Intelligence.</span> Pricing That Scales With You.
             </h1>

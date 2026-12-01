@@ -2,6 +2,7 @@ import { Instagram, Linkedin } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Reveal } from '../ui/Reveal'
 import Logo from '../Logo'
+import Tm from '../Tm'
 import { ERP_URL } from '../../config/routes'
 import { openContact } from '../../lib/contact'
 import { openCookieSettings } from '../../lib/consent'
@@ -82,7 +83,7 @@ export default function SiteFooter() {
           </div>
         </div></Reveal>
         <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/10 pt-6 text-sm sm:flex-row sm:justify-between">
-          <p dir="ltr" className="text-balance text-center sm:text-start"><span>© {new Date().getFullYear()} RaapNexus. All rights reserved.</span> <span className="text-slate-500 max-sm:hidden">|</span> <span className="text-slate-400 max-sm:block">Designed &amp; Developed by <a href="https://techlogica.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-200 underline-offset-4 transition-colors hover:text-sky-300 hover:underline focus:outline-none focus-visible:text-sky-300 focus-visible:underline">Techlogica</a>.</span></p>
+          <p dir="ltr" className="text-balance text-center sm:text-start"><span>© {new Date().getFullYear()} RaapNexus<Tm />. All rights reserved.</span> <span className="text-slate-500 max-sm:hidden">|</span> <span className="text-slate-400 max-sm:block">Designed &amp; Developed by <a href="https://techlogica.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-200 underline-offset-4 transition-colors hover:text-sky-300 hover:underline focus:outline-none focus-visible:text-sky-300 focus-visible:underline">Techlogica</a>.</span></p>
           <button type="button" onClick={openCookieSettings} className="min-h-[40px] px-2 text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-sky-300 focus:outline-none focus-visible:text-sky-300">Cookie Settings</button>
           <ul className="flex items-center gap-3">
             {SOCIALS.map(({ label, href, Icon, hover }) => (

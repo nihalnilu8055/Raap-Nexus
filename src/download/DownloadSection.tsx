@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, u
 import { Check, Download, Loader2, Clock, Smartphone } from 'lucide-react'
 import { EASE } from '../lib/motion'
 import { explain, useLatestRelease, type Asset, type Plat, type Source } from './releases'
+import Tm from '../components/Tm'
 
 const WinIcon = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor"><path d="M2 4.6 10.4 3.4v7.8H2zM11.5 3.3 22 1.8v9.4H11.5zM2 12.3h8.4v7.9L2 19zM11.5 12.3H22v9.4l-10.5-1.5z" /></svg>
@@ -49,7 +50,7 @@ function Card({ plat, recommended, index, asset, phase, tag, onRetry }: { plat: 
             className={`grid h-[72px] w-[72px] place-items-center rounded-2xl bg-gradient-to-br ${m.chip} text-[#05102a] shadow-[0_12px_30px_-8px_rgba(${m.glow},.6),inset_0_1px_0_rgba(255,255,255,.55)]`}>
             <m.Icon className="h-9 w-9" />
           </motion.span>
-          <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-white md:text-xl">{m.title}</h3>
+          <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-white md:text-xl">{m.title.startsWith('RaapNexus') ? <>RaapNexus<Tm />{m.title.slice('RaapNexus'.length)}</> : m.title}</h3>
           <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-slate-300">{m.desc}</p>
           <p className="mt-3 font-display text-[11px] font-semibold uppercase tracking-[.14em] text-slate-400 md:text-[10px] md:tracking-[.06em] lg:text-[11px] lg:tracking-[.14em]">{m.kind}</p>
           <span className="flex-1" aria-hidden />

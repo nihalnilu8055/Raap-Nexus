@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useI18n } from '../../i18n'
+import Tm from '../Tm'
 
 /** Compact animated hero for /:lang/videos: headline reveal, aurora, and a CSS-3D stack of glass dashboard panels (no WebGL).
  *  Cursor parallax is mouse-only and runs only while the pointer is moving; `lite` renders the flat static fallback. Styles: library.css (lh-*). */
@@ -56,7 +57,7 @@ export default function LibraryHero({ lite }: { lite: boolean }) {
         <div className="lh-copy">
           <h1 className="lh-h1">
             {words.map((w, i) => (
-              <span key={i}><span className="lh-w" style={{ ['--i' as string]: i }}><span className={w === 'RaapNexus' ? 'lh-grad' : undefined}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</span>
+              <span key={i}><span className="lh-w" style={{ ['--i' as string]: i }}><span className={w === 'RaapNexus' ? 'lh-grad' : undefined}>{w}</span>{w === 'RaapNexus' && <Tm className="!align-[.85em] !text-[.4em]" />}</span>{i < words.length - 1 ? ' ' : ''}</span>
             ))}
           </h1>
           <p className="lh-sub">{t('videos.libText')}</p>

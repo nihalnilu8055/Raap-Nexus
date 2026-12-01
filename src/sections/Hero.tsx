@@ -6,6 +6,7 @@ import { useI18n } from '../i18n'
 import { useNearView } from '../components/ui/useNearView'
 import { Boundary, isMobile, webglSupported } from '../lib/webgl'
 import { useSceneGate } from '../lib/gate'
+import Tm from '../components/Tm'
 import { EASE, gsap, scrollState, ScrollTrigger } from '../lib/motion'
 
 const DepthScene = lazy(() => import('../three/HeroDepthScene'))
@@ -98,7 +99,7 @@ export default function Hero() {
         </div>
 
         <div ref={content} className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1760px] flex-col justify-end px-6 pb-14 pt-28 sm:px-10 min-[1400px]:px-14 lg:justify-center lg:pb-0">
-          <p className="mb-4 hidden text-xs font-bold uppercase tracking-[0.3em] text-sky-300 sm:block">{t('hero.eyebrow')}</p>
+          <p className="mb-4 hidden items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-sky-300 [text-shadow:0_0_18px_rgba(56,189,248,.45)] sm:flex"><span aria-hidden className="h-px w-9 bg-gradient-to-r from-sky-300/0 to-sky-300/80 rtl:rotate-180" /><span>{t('hero.eyebrow')}<Tm className="!text-[1em]" /></span></p>
           {/* the sentence is exposed once to assistive tech; the styled copy is decorative (aria-hidden) so nothing is read twice */}
           <div className="hx-wrap pointer-events-none">
           <h1 ref={head} className={`hx-h1 pointer-events-auto w-fit max-w-full font-display text-white md:max-w-[640px]`} style={{ ['--k' as string]: keyK }}>
