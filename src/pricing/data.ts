@@ -43,7 +43,6 @@ export const PAID_CONNECTORS: Connector[] = [
   { id: 'hana', name: 'SAP HANA', logo: 'sap', price: 100 }, { id: 'odata', name: 'OData Service', logo: 'odata', price: 100 },
   { id: 'pg', name: 'PostgreSQL', logo: 'postgresql', price: 20 }, { id: 'mysql', name: 'MySQL / MariaDB', logo: 'mysql', price: 20 },
   { id: 'rest', name: 'REST API', logo: 'rest', price: 20 }, { id: 'graphql', name: 'GraphQL API', logo: 'graphql', price: 20 },
-  { id: 'tally', name: 'Tally', logo: 'tally', price: 20 },
 ]
 /** Connector made specifically for a software profile → included free when that profile is purchased. Only pairs stated as such are listed. */
 export const INCLUDED_WITH: Record<string, string> = { tally: 'tallyprime' }
