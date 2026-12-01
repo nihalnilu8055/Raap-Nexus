@@ -22,7 +22,7 @@ const META: Record<Plat, { title: string; desc: string; btn: string; kind: strin
 const DEMO = false
 
 type Phase = 'loading' | 'ready' | 'stale' | 'error'
-function Card({ plat, recommended, index, asset, phase, tag }: { plat: Plat; recommended: boolean; index: number; asset: Asset | null; phase: Phase; tag: string }) {
+function Card({ plat, recommended, index, asset, phase, tag, onRetry }: { plat: Plat; recommended: boolean; index: number; asset: Asset | null; phase: Phase; tag: string; onRetry: () => void }) {
   const m = META[plat]; const live = !!asset && phase !== 'loading' && phase !== 'error'
   const reduced = !!useReducedMotion()
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')
@@ -34,7 +34,7 @@ function Card({ plat, recommended, index, asset, phase, tag }: { plat: Plat; rec
   const move = (e: React.PointerEvent<HTMLDivElement>) => { if (reduced || e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5) }
   const leave = () => { mx.set(0); my.set(0) }
   const click = (e: React.MouseEvent) => {
-    if (!live) { e.preventDefault(); return }
+    if (!live) { e.preventDefault(); if (phase === 'error') onRetry(); return }
     if (DEMO) { e.preventDefault(); if (state !== 'idle') return; setState('busy'); window.setTimeout(() => setState('done'), 1100); window.setTimeout(() => setState('idle'), 4200) }
   }
   return (
@@ -57,7 +57,7 @@ function Card({ plat, recommended, index, asset, phase, tag }: { plat: Plat; rec
             className={`relative mt-6 inline-flex w-full max-w-full items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6 py-3.5 font-display text-base font-bold md:gap-1.5 md:px-2 md:text-[13px] md:[&_svg]:hidden lg:[&_svg]:inline-block lg:gap-2.5 lg:px-6 lg:text-base transition-[transform,box-shadow,filter,background-color] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040a1c] sm:w-auto ${live ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-[0_14px_34px_-10px_rgba(37,99,235,.9)] hover:brightness-110 hover:shadow-[0_18px_44px_-10px_rgba(56,189,248,.8)] active:scale-[.97]' : 'cursor-not-allowed border border-white/15 bg-white/5 text-slate-400'}`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={live ? state : phase === 'loading' ? 'loading' : 'pending'} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }} className="inline-flex items-center gap-2.5">
-                {!live ? (phase === 'loading' ? <><Loader2 size={18} className="animate-spin" aria-hidden />Checking latest release…</> : phase === 'error' ? <><Clock size={18} aria-hidden />Unavailable right now</> : <><Clock size={18} aria-hidden />Not available in {tag}</>) : state === 'busy' ? <><Loader2 size={18} className="animate-spin" aria-hidden />Preparing download…</> : state === 'done' ? <><Check size={18} aria-hidden />Download started</> : <><Download size={18} aria-hidden />{m.btn}</>}
+                {!live ? (phase === 'loading' ? <><Loader2 size={18} className="animate-spin" aria-hidden />Checking latest release…</> : phase === 'error' ? <><Clock size={18} aria-hidden />Unavailable — tap to retry</> : <><Clock size={18} aria-hidden />Not available in {tag}</>) : state === 'busy' ? <><Loader2 size={18} className="animate-spin" aria-hidden />Preparing download…</> : state === 'done' ? <><Check size={18} aria-hidden />Download started</> : <><Download size={18} aria-hidden />{m.btn}</>}
               </motion.span>
             </AnimatePresence>
           </a>
@@ -70,11 +70,12 @@ function Card({ plat, recommended, index, asset, phase, tag }: { plat: Plat; rec
 export default function DownloadSection({ source }: { source?: Source } = {}) {
   const ref = useRef<HTMLElement>(null)
   const [os, setOs] = useState<Plat | null>(null)
-  const { state } = useLatestRelease(source)
-  const picks = state.status === 'ready' || state.status === 'stale' ? explain(state.release.assets).picks : { windows: null, macos: null, mobile: null }
-  const phase: Phase = state.status
-  const tag = state.status === 'ready' || state.status === 'stale' ? state.release.tag : ''
-  const card = (p: Plat, i: number) => <Card plat={p} index={i} recommended={os === p} asset={picks[p]} phase={phase} tag={tag} />
+  const { state, retry } = useLatestRelease(source)
+  // A release that could not be re-checked (GitHub down / rate-limited, cache expired) is never shown as current: the buttons say so and offer a retry.
+  const picks = state.status === 'ready' ? explain(state.release.assets).picks : { windows: null, macos: null, mobile: null }
+  const phase: Phase = state.status === 'stale' ? 'error' : state.status
+  const tag = state.status === 'ready' ? state.release.tag : ''
+  const card = (p: Plat, i: number) => <Card plat={p} index={i} recommended={os === p} asset={picks[p]} phase={phase} tag={tag} onRetry={retry} />
   useEffect(() => { const u = navigator.userAgent; setOs(/Android/i.test(u) ? 'mobile' : /Windows/i.test(u) ? 'windows' : /Mac/i.test(u) && !/iPhone|iPad/i.test(u) ? 'macos' : null) }, [])
   return (
     <section ref={ref} id="download" aria-labelledby="download-h" className="relative flex flex-col justify-center overflow-hidden bg-[#040a1c] px-6 py-20 sm:py-24 lg:min-h-svh lg:pb-[clamp(1.5rem,5vh,4rem)] lg:pt-[clamp(5rem,11vh,7rem)]">

@@ -22,8 +22,8 @@ export interface Source { fetcher?: typeof fetch; storage?: Pick<Storage, 'getIt
 
 const KEY = 'rn-latest-release-v1'
 const FAIL_KEY = 'rn-latest-release-fail-v1'
-/** A cached release is trusted for 30 minutes. After that one conditional request (If-None-Match) revalidates it; a 304 answer costs no API quota. */
-export const TTL_MS = 30 * 60 * 1000
+/** A cached release is trusted for 10 minutes. After that one conditional request (If-None-Match) revalidates it; a 304 answer costs no API quota. */
+export const TTL_MS = 10 * 60 * 1000
 /** After a failed check (rate limit, outage) the API is left alone for 5 minutes. */
 export const BACKOFF_MS = 5 * 60 * 1000
 const TIMEOUT_MS = 8000
@@ -114,7 +114,7 @@ export function loadLatest(src: Source = DEFAULT, force = false): Promise<Releas
 async function run(src: Source, force: boolean): Promise<ReleaseState> {
   const now = src.now ?? Date.now, log = src.log ?? (() => {}), cached = readCache(src)
   const fresh = (c: Cached): ReleaseState => ({ status: 'ready', release: c.release, checkedAt: c.t })
-  if (cached && !force && now() - cached.t < TTL_MS) { log({ at: now(), kind: 'cache', note: `Cache hit (${Math.round((now() - cached.t) / 60000)} min old, limit 30): no request sent` }); return fresh(cached) }
+  if (cached && !force && now() - cached.t < TTL_MS) { log({ at: now(), kind: 'cache', note: `Cache hit (${Math.round((now() - cached.t) / 60000)} min old, limit 10): no request sent` }); return fresh(cached) }
   const fail = (reason: FailReason, retryAt?: number): ReleaseState => {
     writeFail(src, { until: now() + BACKOFF_MS, reason, retryAt })
     return cached ? { status: 'stale', release: cached.release, checkedAt: cached.t, reason, retryAt } : { status: 'error', reason, retryAt }
