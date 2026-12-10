@@ -113,12 +113,12 @@ export default function SiteNav() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
         aria-label={t('nav.primary')}
-        className={`relative flex w-full items-center justify-between rounded-full border px-3 ps-4 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] sm:ps-5 ${scrolled ? 'max-w-[1120px] border-white/10 bg-[#0a162e]/90 py-[3px] shadow-[0_18px_50px_-16px_rgba(0,0,0,.6)] backdrop-saturate-150' : 'max-w-[1240px] border-white/10 bg-[#0a162e]/[.97] py-1 shadow-[0_10px_40px_-18px_rgba(0,0,0,.6)]'}`}
+        className={`relative flex w-full items-center justify-between rounded-full border px-3 ps-4 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] sm:ps-5 ${scrolled ? 'max-w-[1240px] border-white/10 bg-[#0a162e]/90 py-[3px] shadow-[0_18px_50px_-16px_rgba(0,0,0,.6)] backdrop-saturate-150' : 'max-w-[1240px] border-white/10 bg-[#0a162e]/[.97] py-1 shadow-[0_10px_40px_-18px_rgba(0,0,0,.6)]'}`}
       >
-        <Link to={homePath} onClick={goHome} className="flex items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" aria-label={t('nav.home')}>
+        <Link to={homePath} onClick={goHome} className="flex shrink-0 items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue" aria-label={t('nav.home')}>
           <span className={`flex items-center origin-left transition-transform duration-500 rtl:origin-right ${scrolled ? 'scale-[.86]' : 'scale-100'}`}><Logo size="sm" surface="header" /></span>
         </Link>
-        <ul className="hidden items-center gap-0 xl:flex">
+        <ul className="hidden shrink-0 items-center gap-0 whitespace-nowrap xl:flex">
           {LINKS.map((l) => (
             <Fragment key={l.id}>{l.id === 'about' && pricingDesktop}<li>
               <a href={`#${l.id}`} onClick={go(l.id)} aria-current={current === l.id ? 'true' : undefined}
@@ -132,7 +132,7 @@ export default function SiteNav() {
             <Link to={`/${lang}/help`} className="relative rounded-full px-3 py-2 transition-[background-color,color,transform] duration-200 hover:bg-electric-blue/10 active:scale-95 font-display text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${current === l.id ? 'text-sky-300' : 'text-slate-300 hover:bg-white/10 hover:text-white'} text-slate-300 hover:bg-white/10 hover:text-white">{t('nav.help')}</Link>
           </li>
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           <div className="hidden items-center gap-1 md:flex"><LanguageSelector tone="dark" /></div>
           {/* DOWNLOAD-APP (removable) */}
           <a href="#download" onClick={go('download')} className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/[.06] py-1.5 pl-3 pr-4 font-display text-sm font-bold text-white transition-[background-color,border-color,transform] duration-200 hover:border-sky-300/50 hover:bg-white/10 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue xl:inline-flex"><Download size={15} aria-hidden />{DL_LABEL[lang] ?? DL_LABEL.en}</a>
