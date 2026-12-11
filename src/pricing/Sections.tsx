@@ -46,6 +46,33 @@ export function FreePlan() {
   )
 }
 
+/* ───────── D2 · Enterprise plan (rendered as the last card of the software-profile tiers) (no price shown; Talk to Us opens the visitor's own email app) ───────── */
+const ENTERPRISE_EMAIL = 'marketing@techlogica.com'
+const ENTERPRISE_SUBJECT = 'Enterprise Plan Enquiry – RaapNexus'
+const ENTERPRISE_BODY = ['Hello RaapNexus Team,', '', 'I am interested in the RaapNexus Enterprise Plan.', '', 'Please contact me to discuss my business requirements, enterprise features, implementation and pricing.', '', 'Company Name:', 'Name:', 'Phone Number:', 'Business Requirements:', '', 'Thank you.'].join('\r\n')
+export const ENTERPRISE_MAILTO = `mailto:${ENTERPRISE_EMAIL}?subject=${encodeURIComponent(ENTERPRISE_SUBJECT)}&body=${encodeURIComponent(ENTERPRISE_BODY)}`
+export function EnterpriseTier({ delay = 0 }: { delay?: number }) {
+  return (
+    <Reveal variant="depth" delay={delay} className="lg:mx-[7.5rem]">
+      <Tilt max={3} className="relative rounded-[1.75rem] bg-gradient-to-br from-slate-300/35 to-sky-500/25 p-px">
+        <div className="relative grid gap-6 overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-[#0c1c42] to-[#060f26] p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-x-14 lg:items-center">
+          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/10 blur-[90px]" />
+          <div className="relative">
+            <span className="inline-flex rounded-full border border-sky-300/40 bg-sky-400/10 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200">Plan</span>
+            <h3 id="enterprise-h" className="mt-4 font-display text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl">Enterprise</h3>
+          </div>
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">Advanced solutions tailored to your business requirements.</p>
+            <div className="shrink-0">
+              <a href={ENTERPRISE_MAILTO} className="inline-flex items-center justify-center gap-2 rounded-full bg-electric-blue px-7 py-3.5 font-display text-base font-bold text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,.9)] transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"><Mail size={18} aria-hidden />Talk to Us<ArrowRight size={18} aria-hidden className="rtl:-scale-x-100" /></a>
+            </div>
+          </div>
+        </div>
+      </Tilt>
+    </Reveal>
+  )
+}
+
 /* ───────── B · Free connectors ───────── */
 const FC_ICON = { remote: Globe, local: Terminal, sqlite: Database, folder: FolderOpen } as const
 export function FreeConnectors() {
@@ -148,6 +175,7 @@ export function Profiles() {
             </Reveal>
           )
         })}
+        <EnterpriseTier delay={TIERS.length * 0.05} />
       </div>
       <Reveal className="mx-auto mt-10 max-w-4xl">
         <div className="glass rounded-2xl p-6">
