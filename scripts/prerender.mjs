@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const SITE = (process.env.VITE_SITE_URL || 'https://raap-nexus-new.vercel.app').replace(/\/$/, '')
+const SITE = (process.env.VITE_SITE_URL || 'https://raapnexus.com').replace(/\/$/, '')
 const cfg = readFileSync(join(root, 'src/i18n/config.ts'), 'utf8')
 const langs = [...cfg.matchAll(/\{ code: '(\w+)', native: '([^']+)', english: '[^']+', dir: '(ltr|rtl)', locale: '[^']+', og: '(\w+)' \}/g)]
   .map((m) => ({ code: m[1], native: m[2], dir: m[3], og: m[4] }))
@@ -20,7 +20,7 @@ const OG_IMG = `${SITE}/assets/og/raapnexus-og.png`
 function page(lang, kind = 'home') {
   const isV = kind === 'videos'
   const d = JSON.parse(readFileSync(join(root, `src/i18n/locales/${lang.code}.json`), 'utf8'))
-  const pathFor = (code) => (isV ? `${SITE}/${code}/videos` : `${SITE}/${code}/`)
+  const pathFor = (code) => (isV ? `${SITE}/${code}/videos/` : `${SITE}/${code}/`)
   const url = pathFor(lang.code) // the bare root serves the English copy but declares /en/ canonical (no duplicate-content conflict)
   const alt = langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pathFor(l.code)}" />`).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${pathFor('en')}" />`
   const M = isV ? d.videos.meta : d.meta
@@ -104,8 +104,8 @@ for (const l of langs) for (const slug of ['privacy-policy', 'cookie-policy', 't
 const PRICING_T = 'Pricing | RaapNexus — Start Free, Pay Only for What You Need'
 const PRICING_D = 'RaapNexus pricing in USD: a free baseline with free connectors, add-ons, ERP and accounting software profiles, paid database connectors and a pricing calculator. Every purchase is reviewed and approved by Techlogica.'
 for (const l of langs) {
-  const u = `${SITE}/${l.code}/pricing`
-  const alt = langs.map((x) => `<link rel="alternate" hreflang="${x.code}" href="${SITE}/${x.code}/pricing" />`).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${SITE}/en/pricing" />`
+  const u = `${SITE}/${l.code}/pricing/`
+  const alt = langs.map((x) => `<link rel="alternate" hreflang="${x.code}" href="${SITE}/${x.code}/pricing/" />`).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${SITE}/en/pricing/" />`
   const html = page(l)
     .replace(/<title>.*?<\/title>/, `<title>${esc(PRICING_T)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(PRICING_D)}$2`)
@@ -121,8 +121,9 @@ for (const l of langs) {
 // PRICING-PAGE (removable) — end
 
 const today = new Date().toISOString().slice(0, 10)
-const altsFor = (path) => langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${SITE}/${l.code}/${path}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/en/${path}"/>`
+const slash = (p) => (p ? p + '/' : p)
+const altsFor = (path0) => { const path = slash(path0); return langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${SITE}/${l.code}/${path}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/en/${path}"/>` }
 const entries = [['', 1.0], ['videos', 0.7], ['pricing', 0.8] /* PRICING-PAGE (removable) */]
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.flatMap(([p]) => langs.map((l) => `  <url>\n    <loc>${SITE}/${l.code}/${p}</loc>\n    <lastmod>${today}</lastmod>\n${altsFor(p)}\n  </url>`)).join('\n')}\n</urlset>\n`)
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.flatMap(([p]) => langs.map((l) => `  <url>\n    <loc>${SITE}/${l.code}/${slash(p)}</loc>\n    <lastmod>${today}</lastmod>\n${altsFor(p)}\n  </url>`)).join('\n')}\n</urlset>\n`)
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`prerendered ${langs.length} languages (${langs.map((l) => l.code).join(', ')}), sitemap.xml, robots.txt -> ${SITE}`)

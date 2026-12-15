@@ -11,6 +11,6 @@ export const LANGS: LangDef[] = [
 ]
 export const LANG_CODES = LANGS.map((l) => l.code)
 export const DEFAULT_LANG: Lang = 'en'
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://raap-nexus-new.vercel.app'
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://raapnexus.com'
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && LANG_CODES.includes(v as Lang)
 export const langDef = (l: Lang) => LANGS.find((x) => x.code === l)!

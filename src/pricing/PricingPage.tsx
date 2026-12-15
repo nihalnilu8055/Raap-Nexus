@@ -27,13 +27,13 @@ const metaTag = (name: string, content: string, prop = false) =>
 function usePricingHead(lang: Lang) {
   useEffect(() => {
     const apply = () => {
-      const url = `${SITE_URL}/${lang}/pricing`
+      const url = `${SITE_URL}/${lang}/pricing/`
       document.title = PRICING_TITLE
       metaTag('description', PRICING_DESC); metaTag('og:title', PRICING_TITLE, true); metaTag('og:description', PRICING_DESC, true); metaTag('og:url', url, true)
       metaTag('twitter:title', PRICING_TITLE); metaTag('twitter:description', PRICING_DESC)
       setMeta('link[rel="canonical"]', () => { const l = document.createElement('link'); l.rel = 'canonical'; return l }, { href: url })
       document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove())
-      for (const l of [...LANGS.map((x) => x.code), 'x-default']) { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; a.href = `${SITE_URL}/${l === 'x-default' ? 'en' : l}/pricing`; document.head.appendChild(a) }
+      for (const l of [...LANGS.map((x) => x.code), 'x-default']) { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; a.href = `${SITE_URL}/${l === 'x-default' ? 'en' : l}/pricing/`; document.head.appendChild(a) }
     }
     apply(); const t = window.setTimeout(apply, 0) // after the shared provider has written its own head
     return () => { window.clearTimeout(t); applyHead(lang, 'home') }
