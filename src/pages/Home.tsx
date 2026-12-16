@@ -11,6 +11,7 @@ import AiFinance from '../sections/AiFinance'
 import Deployment from '../sections/Deployment'
 import VideoGallery from '../sections/VideoGallery'
 import BeforeAfter from '../sections/BeforeAfter' // BEFORE-AFTER-SECTION (removable)
+import TrustRecognition from '../sections/TrustRecognition' // TRUST-RECOGNITION (removable)
 import FinalCta from '../sections/FinalCta'
 import DownloadSection from '../download/DownloadSection' // DOWNLOAD-APP (removable)
 import CursorFX from '../components/CursorFX'
@@ -47,6 +48,7 @@ export default function Home() {
         <Deployment />
         <BeforeAfter /> {/* BEFORE-AFTER-SECTION (removable) */}
         <VideoGallery />
+        <TrustRecognition /> {/* TRUST-RECOGNITION (removable) */}
         <FinalCta />
         <DownloadSection /> {/* DOWNLOAD-APP (removable) */}
       </main>
