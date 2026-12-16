@@ -10,14 +10,14 @@ const SecurityCore = lazy(() => import('../three/trust/SecurityCoreScene'))
 
 /* ───────────────────────── content (nothing invented) ───────────────────────── */
 
-type Platform = { id: string; name: string; url: string; logo?: string; brand?: string }
+type Platform = { id: string; name: string; url: string; logo?: string; brand?: string; img?: string; imgOnly?: boolean }
 const BASE = import.meta.env.BASE_URL
 /** Listing URLs supplied by RaapNexus. Official vector marks (simple-icons) exist for G2 and Product Hunt only; the other three use a plain name treatment, not an imitation logo. */
 const PLATFORMS: Platform[] = [
   { id: 'g2', name: 'G2', url: 'https://www.g2.com/products/raapnexus/reviews', logo: `${BASE}assets/platforms/g2.svg`, brand: '#FF492C' },
-  { id: 'capterra', name: 'Capterra', url: 'https://www.capterra.com/p/10292467/RaapNexus/' },
-  { id: 'software-advice', name: 'Software Advice', url: 'https://www.softwareadvice.com/product/799786-RaapNexus/' },
-  { id: 'getapp', name: 'GetApp', url: 'https://www.getapp.com/all-software/a/raapnexus/' },
+  { id: 'capterra', name: 'Capterra', url: 'https://www.capterra.com/p/10292467/RaapNexus/', img: `${BASE}assets/platforms/capterra.png` },
+  { id: 'software-advice', name: 'Software Advice', url: 'https://www.softwareadvice.com/product/799786-RaapNexus/', img: `${BASE}assets/platforms/softwareadvice.png`, imgOnly: true },
+  { id: 'getapp', name: 'GetApp', url: 'https://www.getapp.com/all-software/a/raapnexus/', img: `${BASE}assets/platforms/getapp.png` },
   { id: 'product-hunt', name: 'Product Hunt', url: 'https://www.producthunt.com/products/raapnexus', logo: `${BASE}assets/platforms/producthunt.svg`, brand: '#DA552F' },
 ]
 
@@ -158,7 +158,8 @@ function PlatformTile({ p, i }: { p: Platform; i: number }) {
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 ring-1 ring-inset ring-sky-300/60 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-1 transition-transform duration-500 group-hover:scale-110">
             {p.logo && <span aria-hidden className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" style={{ background: p.brand, WebkitMask: `url(${p.logo}) center/contain no-repeat`, mask: `url(${p.logo}) center/contain no-repeat` }} />}
-            <span className="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[22px]">{p.name}</span>
+            {p.img && <img src={p.img} alt="" aria-hidden width={p.imgOnly ? 168 : 40} height={p.imgOnly ? 30 : 40} loading="lazy" decoding="async" className={p.imgOnly ? 'h-8 w-auto rounded-md sm:h-9' : 'h-10 w-auto shrink-0 sm:h-11'} />}
+            {!p.imgOnly && <span className="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[22px]">{p.name}</span>}
           </span>
           <span className="relative flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 transition-colors duration-300 group-hover:text-sky-300">
             View listing <ArrowUpRight size={13} aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
