@@ -1,7 +1,8 @@
 // PRICING-PAGE (removable): part of the self-contained Pricing feature, see README-REMOVE.md
-import { useRef, type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { Braces, Network, RefreshCw, Ticket } from 'lucide-react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Braces, CircleHelp, Network, RefreshCw, Ticket } from 'lucide-react'
 import { Reveal } from '../components/ui/Reveal'
 import { MARKS } from './logos'
 
@@ -31,12 +32,65 @@ export function Mark({ k, name, h = 30, maxW = 96, className = '' }: { k: string
   return <img src={m.src} alt={m.alt} loading="lazy" decoding="async" width={w} height={Math.round(w / m.ar)} draggable={false} className={`object-contain ${className}`} style={{ height: 'auto', maxHeight: h, width: w, maxWidth: '100%' }} />
 }
 
-export function Plate({ k, name, label = true, tone = 'light' }: { k: string; name: string; label?: boolean; tone?: 'light' | 'dark' }) {
+export function Plate({ k, name, label = true, tone = 'light', tip }: { k: string; name: string; label?: boolean; tone?: 'light' | 'dark'; tip?: ReactNode }) {
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[.04] p-2.5 pe-3.5 transition-colors hover:border-sky-300/40 hover:bg-white/[.07]">
       <span className="plate grid h-12 w-[76px] shrink-0 place-items-center px-2"><Mark k={k} name={name} h={28} maxW={60} /></span>
-      {label && <span className={`min-w-0 font-display text-sm font-bold leading-tight ${tone === 'dark' ? 'text-slate-900' : 'text-white'}`}>{name}</span>}
+      {label && <span className={`min-w-0 font-display text-sm font-bold leading-tight ${tone === 'dark' ? 'text-slate-900' : 'text-white'}`}>{name}{tip && <>{' '}{tip}</>}</span>}
     </div>
+  )
+}
+
+/** Small (?) help button with a body-level tooltip (never clipped by overflow/transform parents). Hover on mouse, tap/click on touch, Enter/Space on keyboard; Esc or an outside press closes it. */
+export function HelpTip({ label, children }: { label: string; children: ReactNode }) {
+  const id = useId()
+  const btn = useRef<HTMLButtonElement>(null), tip = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | undefined>(undefined), pinned = useRef(false), kind = useRef('mouse')
+  const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState<{ left: number; top: number; arrow: number; above: boolean } | null>(null)
+  const calm = !!useReducedMotion()
+  const close = useCallback(() => { window.clearTimeout(timer.current); pinned.current = false; setOpen(false) }, [])
+  const place = useCallback(() => {
+    const b = btn.current, t = tip.current; if (!b || !t) return
+    const r = b.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, vw = document.documentElement.clientWidth, cx = r.left + r.width / 2
+    const left = Math.max(12, Math.min(cx - w / 2, vw - w - 12))
+    const above = r.top - h - 12 >= 8 || window.innerHeight - r.bottom - h - 12 < 8
+    setPos({ left, top: above ? r.top - h - 10 : r.bottom + 10, arrow: Math.max(14, Math.min(cx - left, w - 14)), above })
+  }, [])
+  useLayoutEffect(() => { if (open) place() }, [open, place])
+  useEffect(() => {
+    if (!open) { setPos(null); return }
+    const down = (e: PointerEvent) => { const n = e.target as Node; if (!btn.current?.contains(n) && !tip.current?.contains(n)) close() }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); btn.current?.focus() } }
+    window.addEventListener('scroll', place, true); window.addEventListener('resize', place)
+    document.addEventListener('pointerdown', down); document.addEventListener('keydown', key)
+    return () => { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key) }
+  }, [open, place, close])
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const hold = () => window.clearTimeout(timer.current)
+  const leave = (e: React.PointerEvent) => { if (e.pointerType !== 'mouse' || pinned.current) return; window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(false), 160) }
+  const enter = (e: React.PointerEvent) => { if (e.pointerType !== 'mouse') return; hold(); setOpen(true) }
+  return (
+    <>
+      <button ref={btn} type="button" aria-label={label} aria-expanded={open} aria-describedby={open ? id : undefined}
+        onPointerDown={(e) => { kind.current = e.pointerType }} onPointerEnter={enter} onPointerLeave={leave}
+        onClick={(e) => { e.stopPropagation(); if (kind.current === 'mouse' && e.detail > 0) { pinned.current = true; setOpen(true) } else { pinned.current = false; setOpen((o) => !o) }; kind.current = 'mouse' }}
+        className="relative -my-1 ms-0.5 inline-grid h-6 w-6 shrink-0 translate-y-px place-items-center rounded-full align-middle text-slate-400 transition-colors before:absolute before:-inset-2.5 before:content-[''] hover:text-sky-300 focus:outline-none focus-visible:text-sky-300 focus-visible:ring-2 focus-visible:ring-sky-300 aria-expanded:text-sky-300">
+        <CircleHelp size={17} strokeWidth={2} aria-hidden />
+      </button>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {open && (
+            <motion.div key="tip" ref={tip} id={id} role="tooltip" onPointerEnter={hold} onPointerLeave={leave}
+              initial={calm ? { opacity: 0 } : { opacity: 0, y: pos?.above === false ? -6 : 6, scale: 0.97 }} animate={{ opacity: pos ? 1 : 0, y: 0, scale: 1 }} exit={calm ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }} transition={{ duration: 0.16, ease: 'easeOut' }}
+              style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, width: 'min(288px, calc(100vw - 24px))', visibility: pos ? 'visible' : 'hidden', transformOrigin: pos?.above === false ? 'top' : 'bottom' }}
+              className="z-[80] rounded-xl border border-sky-300/25 bg-[#0b1733]/[.97] px-4 py-3 text-start font-sans text-[13px] font-medium leading-relaxed text-slate-200 shadow-[0_18px_44px_-12px_rgba(2,8,28,.95)] backdrop-blur">
+              <span aria-hidden className={`absolute h-2.5 w-2.5 rotate-45 border-sky-300/25 bg-[#0b1733] ${pos?.above === false ? '-top-[6px] border-l border-t' : '-bottom-[6px] border-b border-r'}`} style={{ left: (pos?.arrow ?? 20) - 5 }} />
+              {children}
+            </motion.div>
+          )}
+        </AnimatePresence>, document.body)}
+    </>
   )
 }
 

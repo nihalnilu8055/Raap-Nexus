@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '../components/ui/Reveal'
 import { openContact } from '../lib/contact'
 import { ADD_ONS, FREE_BASELINE, FREE_CONNECTORS, PAID_CONNECTORS, TIERS } from './data'
-import { Billing, FreeBadge, Mark, Plate, Section, SectionHead, Tilt, usd } from './ui'
+import { Billing, FreeBadge, HelpTip, Mark, Plate, Section, SectionHead, Tilt, usd } from './ui'
 
 /* ───────── A · Free base plan ───────── */
 export function FreePlan() {
@@ -205,7 +205,7 @@ export function DbConnectors() {
               <p className="flex items-baseline gap-2"><span className="num font-display text-6xl font-extrabold leading-none text-white">{usd(g.price)}</span><span className="font-display text-base font-bold text-slate-300">/ month per connector</span></p>
               <div className="mt-3"><Billing type="monthly" /></div>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {g.items.map((c) => <li key={c.id} className="min-w-0"><Plate k={c.logo} name={c.name} /></li>)}
+                {g.items.map((c) => <li key={c.id} className="min-w-0"><Plate k={c.logo} name={c.name} tip={c.id === 'hana' ? <HelpTip label="About SAP HANA connector">Focused SAP HANA database connectivity for direct data access and retrieval. For broader ERP integration and business workflows, explore our comprehensive SAP integration plan.</HelpTip> : undefined} /></li>)}
               </ul>
             </Tilt>
           </Reveal>
